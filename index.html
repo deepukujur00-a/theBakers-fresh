@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BAKER'S FRESH — Lalpur, Ranchi | Custom Cakes, Bakery Menu & Zomato Order</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #FAF7F3;
+      --bg-card: #FFFFFF;
+      --bg-blush: #F6ECE6;
+      --cocoa: #3A1F16;
+      --cocoa-dark: #26140E;
+      --berry: #8B5738;
+      --berry-light: #A46B48;
+      --gold: #C49A6C;
+      --gold-soft: #F6ECE6;
+      --zomato: #E23744;
+      --zomato-dark: #C22532;
+      --wa: #16A34A;
+      --wa-dark: #15803D;
+      --veg: #15803D;
+      --text-main: #2B1912;
+      --text-muted: #6E6158;
+      --border: #E5DDD4;
+      --shadow-sm: 0 4px 18px rgba(58, 31, 22, 0.05);
+      --shadow-md: 0 14px 34px rgba(58, 31, 22, 0.10);
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 26px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding-bottom: 84px;
+    }
+
+    .top-ribbon {
+      background: linear-gradient(90deg, var(--cocoa-dark) 0%, var(--cocoa) 50%, var(--cocoa-dark) 100%);
+      color: #FFF9F6;
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border-bottom: 1px solid rgba(217, 155, 82, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ribbon-badge {
+      background: var(--berry);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.76rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(246, 236, 230, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--cocoa);
+    }
+
+    .brand-mark {
+      width: 60px;
+      height: 52px;
+      border-radius: 10px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      padding: 3px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--cocoa);
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover { color: var(--berry); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--berry); color: #FFFFFF; box-shadow: var(--shadow-sm); }
+    .btn-primary:hover { background: var(--berry-light); }
+    .btn-cocoa { background: var(--cocoa); color: #FFFFFF; }
+    .btn-cocoa:hover { background: var(--cocoa-dark); }
+    .btn-outline { background: #FFFFFF; color: var(--cocoa); border: 1.5px solid var(--border); }
+    .btn-outline:hover { border-color: var(--berry); background: var(--bg-blush); }
+    .btn-zomato { background: var(--zomato); color: #FFFFFF; font-weight: 700; }
+    .btn-zomato:hover { background: var(--zomato-dark); }
+    .btn-wa { background: var(--wa); color: #FFFFFF; font-weight: 700; }
+    .btn-wa:hover { background: var(--wa-dark); }
+
+    /* Hero Section */
+    .hero {
+      max-width: 1180px;
+      margin: 24px auto 0;
+      padding: 0 20px;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #26140E 0%, #3A1F16 60%, #523022 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 28px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(217, 155, 82, 0.18);
+      border: 1px solid rgba(217, 155, 82, 0.45);
+      color: #E6C39C;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.1rem, 4.2vw, 3.2rem);
+      line-height: 1.1;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 span { color: #E6C39C; font-style: italic; }
+
+    .hero p {
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.98rem;
+      max-width: 560px;
+      margin-bottom: 20px;
+    }
+
+    .cake-highlight-box {
+      background: var(--gold-soft);
+      color: var(--cocoa-dark);
+      border-left: 4px solid var(--berry);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .cake-highlight-box strong { font-size: 0.98rem; color: var(--cocoa); }
+    .cake-highlight-box span { font-size: 0.84rem; color: var(--text-muted); }
+
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+
+    .hero-meta-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    .hero-meta-row {
+      padding: 11px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .hero-meta-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .hero-meta-row:first-child { padding-top: 0; }
+    .meta-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: #E6C39C; font-weight: 600; margin-bottom: 2px; }
+    .meta-value { font-size: 0.92rem; color: #FFFFFF; font-weight: 500; }
+
+    .section-wrap {
+      max-width: 1180px;
+      margin: 30px auto 0;
+      padding: 0 20px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .section-eyebrow {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--berry);
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.85rem, 3.2vw, 2.4rem);
+      font-weight: 700;
+      color: var(--cocoa);
+      line-height: 1.12;
+    }
+
+    /* Menu Section */
+    .menu-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .menu-toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: var(--bg-cream);
+      outline: none;
+    }
+
+    .search-input:focus { border-color: var(--berry); background: #FFFFFF; }
+
+    .category-pills {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pill-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-cream);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .pill-btn.active {
+      background: var(--berry);
+      color: #FFFFFF;
+      border-color: var(--berry);
+    }
+
+    .compact-menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      gap: 12px 16px;
+    }
+
+    .compact-item {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 13px 15px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .compact-item:hover {
+      transform: translateY(-2px);
+      border-color: var(--berry-light);
+    }
+
+    .compact-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .item-header-line {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 3px;
+    }
+
+    .veg-icon {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      border: 1.5px solid var(--veg);
+      display: inline-grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .veg-icon::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--veg);
+    }
+
+    .compact-name {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+
+    .compact-tag {
+      font-size: 0.72rem;
+      color: var(--berry);
+      font-weight: 600;
+      display: inline-block;
+    }
+
+    .compact-price {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--cocoa);
+      white-space: nowrap;
+      background: #FFFFFF;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .weight-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 2px;
+    }
+
+    .w-pill {
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: #FFFFFF;
+      color: var(--cocoa);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 7px;
+    }
+
+    .w-pill strong {
+      color: var(--berry);
+    }
+
+    .g-w-btn.active-w {
+      background: var(--berry);
+      color: #FFFFFF;
+      border-color: var(--berry);
+    }
+
+    .item-wa-link {
+      align-self: flex-start;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--wa-dark);
+      text-decoration: none;
+      background: #ECFDF5;
+      border: 1px solid rgba(21, 128, 61, 0.25);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-top: 2px;
+    }
+
+    .item-wa-link:hover {
+      background: var(--wa);
+      color: #FFFFFF;
+    }
+
+    /* Zomato & Direct Order Cards */
+    .order-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .order-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .order-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .partner-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .dot-zomato { width: 11px; height: 11px; border-radius: 50%; background: var(--zomato); display: inline-block; }
+    .dot-wa { width: 11px; height: 11px; border-radius: 50%; background: var(--wa); display: inline-block; }
+
+    .soft-tag {
+      background: var(--bg-blush);
+      color: var(--berry);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* Hours & Location Grid */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .info-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .info-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.45rem;
+      color: var(--cocoa);
+      margin-bottom: 10px;
+    }
+
+    .hours-list { list-style: none; font-size: 0.88rem; }
+    .hours-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .hours-list li:last-child { border-bottom: none; }
+
+    .address-lower-box {
+      margin-top: 18px;
+      padding: 16px 18px;
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--berry);
+      border-radius: var(--radius-sm);
+    }
+
+    footer {
+      max-width: 1180px;
+      margin: 32px auto 0;
+      padding: 20px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 120;
+      background: var(--cocoa-dark);
+      border-top: 1px solid rgba(217, 155, 82, 0.4);
+      padding: 8px 10px;
+      gap: 8px;
+    }
+
+    .mobile-bar a, .mobile-bar button {
+      flex: 1;
+      padding: 10px 6px;
+      border-radius: 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .m-btn-call { background: rgba(255, 255, 255, 0.14); color: #FFFFFF; }
+    .m-btn-wa { background: var(--wa); color: #FFFFFF; }
+    .m-btn-zomato { background: var(--zomato); color: #FFFFFF; }
+    .m-btn-cake { background: var(--berry); color: #FFFFFF; }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(40, 18, 16, 0.65);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      max-width: 420px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: var(--bg-blush);
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.05rem;
+      cursor: pointer;
+      color: var(--cocoa);
+      font-weight: 700;
+    }
+
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.83rem; font-weight: 600; margin-bottom: 4px; color: var(--cocoa); }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    /* 20 Cakes Showcase Grid */
+    .cakes-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .cake-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .cake-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--berry-light);
+    }
+
+    .cake-img-box {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: var(--bg-blush);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cake-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cake-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(40, 18, 16, 0.85);
+      color: #E6C39C;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .cake-body {
+      padding: 10px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: 8px;
+    }
+
+    .cake-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--cocoa);
+      line-height: 1.25;
+    }
+
+    .cake-rate-line {
+      font-size: 0.72rem;
+      color: var(--berry);
+      font-weight: 700;
+      margin-top: 3px;
+      line-height: 1.3;
+    }
+
+    .cake-note {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .cake-order-btn {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: var(--bg-blush);
+      color: var(--berry);
+      border: 1px solid rgba(139, 87, 56, 0.25);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .cake-order-btn:hover {
+      background: var(--berry);
+      color: #FFFFFF;
+    }
+
+    .center-toggle {
+      text-align: center;
+      margin-top: 14px;
+    }
+
+
+    /* 2 Outlets Showcase Strip & Cards */
+    .outlets-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 18px;
+    }
+
+    .outlet-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(230, 195, 156, 0.45);
+      color: #FAF7F3;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .outlet-chip strong {
+      color: #E6C39C;
+      font-weight: 700;
+    }
+
+    .outlets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .outlet-card {
+      background: var(--bg-blush);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--berry);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .outlet-pill-tag {
+      display: inline-block;
+      background: var(--cocoa);
+      color: #FAF7F3;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    @media (max-width: 860px) {
+      .cakes-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .cakes-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    }
+
+    @media (max-width: 900px) {
+      .hero-card { grid-template-columns: 1fr; padding: 26px 20px; }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      .mobile-bar { display: flex; }
+      .desktop-cake-btn { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-ribbon">
+    <span class="ribbon-badge">Revised Rates • Fresh Bakery</span>
+    <span><strong>BAKER'S FRESH</strong> • 2 Outlets in Ranchi: <strong>Outlet 1: Lalpur</strong> &amp; <strong>Outlet 2: BIT Mesra</strong> • 4.8 ★ (2,992 Reviews)</span>
+  </div>
+
+  <header>
+    <div class="nav-inner">
+      <a href="#" class="brand">
+        <div class="brand-mark">
+          <img src="logo.JPG" alt="Baker's Fresh — The Taste of Freshness" onerror="this.style.display='none';this.parentElement.textContent='🎂';" />
+        </div>
+        <div>
+          <div class="brand-name">BAKER'S FRESH</div>
+          <div class="brand-sub">The Taste of Freshness • Lalpur &amp; BIT Mesra</div>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#cakes-gallery">Cakes Gallery</a>
+        <a href="#menu">Full Rate Card</a>
+        <a href="#order-online">WhatsApp &amp; Zomato</a>
+        <a href="#timings">Timings &amp; Address</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="tel:07004502102" class="btn btn-outline">Call</a>
+        <a href="https://wa.me/917004502102?text=Hi%20BAKER%27S%20FRESH%2C%20I%20have%20an%20inquiry%20about%20cakes." target="_blank" rel="noopener" class="btn btn-wa">WhatsApp</a>
+        <button type="button" class="btn btn-primary desktop-cake-btn" onclick="openModal()">Custom Cake Inquiry</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-card">
+      <div>
+        <div class="hero-tag">★ 4.8 Rating (2,992 Reviews) • Freshly Baked Daily</div>
+        <h1>Freshly Baked <span>Custom Cakes, Pastries</span> &amp; Savories</h1>
+        <p>Local artisanal bakery specializing in custom cakes (0.5 lbs to 2 lbs), fresh pastries, premium mousses, brownies, and warm savory snacks across our 2 outlets in Ranchi.</p>
+        <div class="outlets-strip">
+          <a href="#bakery-address" class="outlet-chip">📍 <strong>Outlet 1:</strong> Lalpur, Ranchi</a>
+          <a href="#bakery-address" class="outlet-chip">📍 <strong>Outlet 2:</strong> BIT Mesra, Ranchi</a>
+        </div>
+
+        <div class="cake-highlight-box">
+          <div>
+            <strong>🍰 Cakes from ₹230 (0.5 lbs) • Pastries from ₹45 • Snacks from ₹20</strong><br />
+            <span>Explore full weight-wise cake prices, pastries, and snacks below or message directly on WhatsApp.</span>
+          </div>
+          <a href="#menu" class="btn btn-primary">View Rate Card</a>
+        </div>
+
+        <div class="hero-btns">
+          <a href="https://wa.me/917004502102?text=Hi%20BAKER%27S%20FRESH%2C%20I%20would%20like%20to%20inquire%20about%20a%20cake." target="_blank" rel="noopener" class="btn btn-wa">WhatsApp Inquiry ↗</a>
+          <a href="https://www.zomato.com/ranchi/restaurants?q=Baker%27s%20Fresh%20Lalpur" target="_blank" rel="noopener" class="btn btn-zomato">Order Online on Zomato ↗</a>
+          <button type="button" class="btn btn-outline" onclick="openModal()">Custom Cake Order</button>
+        </div>
+      </div>
+
+      <div class="hero-meta-box">
+        <div class="hero-meta-row">
+          <div class="meta-label">Bakery Hours</div>
+          <div class="meta-value">11:00 AM – 9:00 PM (Thu till 9:45 PM) • Breakfast from 9:00 AM</div>
+        </div>
+        <div class="hero-meta-row">
+          <div class="meta-label">Direct WhatsApp &amp; Call</div>
+          <div class="meta-value">
+            <a href="https://wa.me/917004502102?text=Hi%20BAKER%27S%20FRESH%2C%20I%20have%20an%20inquiry." target="_blank" rel="noopener" style="color: #86EFAC; font-weight: 700; text-decoration: none;">WhatsApp 070045 02102</a> •
+            <a href="tel:07004502102" style="color: #E6C39C; text-decoration: none;">Call</a>
+          </div>
+        </div>
+        <div class="hero-meta-row">
+          <div class="meta-label">Cake Weight Options</div>
+          <div class="meta-value">0.5 lbs • 1 lbs • 1.5 lbs • 2 lbs &amp; Custom Designs</div>
+        </div>
+        <div class="hero-meta-row">
+          <div class="meta-label">Our 2 Outlets (Ranchi)</div>
+          <div class="meta-value"><a href="#bakery-address" style="color: #E6C39C; text-decoration: none;">Outlet 1: Lalpur • Outlet 2: BIT Mesra ↓</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Signature Cakes Gallery (20 root-level photos: cake-01.PNG to cake-20.PNG, cake-10 excluded; matched with revised prices) -->
+  <section id="cakes-gallery" class="section-wrap">
+    <div class="section-header">
+      <div>
+        <div class="section-eyebrow">Signature Cake Collection</div>
+        <h2 class="section-title">Fresh Cakes Gallery</h2>
+      </div>
+      <span style="font-size: 0.88rem; color: var(--text-muted); font-weight: 600;">20 Cake Designs &amp; Revised Rates</span>
+    </div>
+    <div class="cakes-grid" id="cakesGrid"></div>
+    <div class="center-toggle">
+      <button type="button" class="btn btn-outline" id="toggleCakesBtn" onclick="toggleAllCakes()">Show All 20 Cakes ↓</button>
+    </div>
+  </section>
+
+  <!-- Full Revised Menu & Rate Card Section -->
+  <section id="menu" class="section-wrap">
+    <div class="section-header">
+      <div>
+        <div class="section-eyebrow">Revised Bakery Rate Card</div>
+        <h2 class="section-title">Cakes (Weight-Wise), Pastries &amp; Snacks</h2>
+      </div>
+      <span id="itemCountLabel" style="font-size: 0.88rem; color: var(--text-muted); font-weight: 600;"></span>
+    </div>
+
+    <div class="menu-box">
+      <div class="menu-toolbar">
+        <input type="text" id="searchBox" class="search-input" placeholder="Search cakes (vanilla, truffle, biscoff, rasmalai), pastries, patties, pizza..." oninput="renderMenu()" />
+      </div>
+      <div class="category-pills" id="categoryPills"></div>
+      <div class="compact-menu-grid" id="compactMenuGrid"></div>
+    </div>
+  </section>
+
+  <!-- Direct WhatsApp Inquiry & Zomato Online Order Section -->
+  <section id="order-online" class="section-wrap">
+    <div class="section-header">
+      <div>
+        <div class="section-eyebrow">Direct Inquiries &amp; Delivery</div>
+        <h2 class="section-title">WhatsApp Inquiries &amp; Zomato Order</h2>
+      </div>
+    </div>
+
+    <div class="order-grid">
+      <div class="order-card">
+        <div>
+          <div class="order-card-top">
+            <div class="partner-badge"><span class="dot-wa"></span>Direct WhatsApp Inquiry</div>
+            <span class="soft-tag">Instant Chat</span>
+          </div>
+          <p style="margin-top: 8px; font-size: 0.88rem; color: var(--text-muted);">
+            Message <strong>BAKER'S FRESH</strong> directly on WhatsApp (<strong>070045 02102</strong>) for custom cake designs, pound selection (0.5 lbs – 2 lbs+), availability, or party orders.
+          </p>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <a href="https://wa.me/917004502102?text=Hi%20BAKER%27S%20FRESH%2C%20I%20would%20like%20to%20inquire%20about%20custom%20cakes." target="_blank" rel="noopener" class="btn btn-wa" style="flex: 1;">Chat on WhatsApp ↗</a>
+          <button type="button" class="btn btn-outline" onclick="openModal()">Cake Form</button>
+        </div>
+      </div>
+
+      <div class="order-card">
+        <div>
+          <div class="order-card-top">
+            <div class="partner-badge"><span class="dot-zomato"></span>Order on Zomato</div>
+            <span class="soft-tag">Fast Delivery</span>
+          </div>
+          <p style="margin-top: 8px; font-size: 0.88rem; color: var(--text-muted);">
+            Order fresh cakes, pastries, brownies, mini pizzas, patties, and bakery snacks from <strong>BAKER'S FRESH (Lalpur, Ranchi)</strong> on Zomato.
+          </p>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <a href="https://www.zomato.com/ranchi/restaurants?q=Baker%27s%20Fresh%20Lalpur" target="_blank" rel="noopener" class="btn btn-zomato" style="flex: 1;">Order on Zomato ↗</a>
+          <button type="button" class="btn btn-outline" onclick="copyName()">Copy Shop Name</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Opening Hours & Lower Address Section -->
+  <section id="timings" class="section-wrap">
+    <div class="section-header">
+      <div>
+        <div class="section-eyebrow">Schedule &amp; Store Address</div>
+        <h2 class="section-title">Opening Timings &amp; Bakery Address</h2>
+      </div>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <h3>BAKER'S FRESH Timings</h3>
+        <ul class="hours-list">
+          <li><span>Saturday</span><strong>11:00 AM – 9:00 PM</strong></li>
+          <li><span>Sunday</span><strong>11:00 AM – 9:00 PM</strong></li>
+          <li><span>Monday</span><strong>11:00 AM – 9:00 PM</strong></li>
+          <li><span>Tuesday</span><strong>11:00 AM – 9:00 PM</strong></li>
+          <li><span>Wednesday</span><strong>11:00 AM – 9:00 PM</strong></li>
+          <li><span>Thursday</span><strong>11:00 AM – 9:45 PM</strong></li>
+          <li><span>Friday</span><strong>11:00 AM – 9:00 PM</strong></li>
+        </ul>
+      </div>
+
+      <div class="info-card">
+        <h3>Breakfast Hours</h3>
+        <ul class="hours-list">
+          <li><span>Saturday</span><strong>9:00 AM – 5:00 PM</strong></li>
+          <li><span>Sunday</span><strong>9:00 AM – 5:00 PM</strong></li>
+          <li><span>Monday</span><strong>9:30 AM – 12:00 PM</strong></li>
+          <li><span>Tuesday</span><strong>9:00 AM – 5:00 PM</strong></li>
+          <li><span>Wednesday</span><strong>9:00 AM – 5:00 PM</strong></li>
+          <li><span>Thursday</span><strong>9:00 AM – 5:00 PM</strong></li>
+          <li><span>Friday</span><strong>9:00 AM – 5:00 PM</strong></li>
+        </ul>
+      </div>
+
+      <div class="info-card">
+        <h3>Contact &amp; Direct Inquiries</h3>
+        <p style="margin-bottom: 12px; color: var(--text-muted); font-size: 0.9rem;">
+          For custom cakes, bulk orders, or quick questions, reach out directly via WhatsApp or phone:
+        </p>
+        <p style="margin-bottom: 14px; color: var(--text-muted); font-size: 0.9rem;">
+          <strong>Phone / WhatsApp:</strong> <a href="tel:07004502102" style="color: var(--berry); font-weight: 700;">070045 02102</a>
+        </p>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <a href="https://wa.me/917004502102?text=Hi%20BAKER%27S%20FRESH%2C%20I%20have%20an%20inquiry%20about%20cakes." target="_blank" rel="noopener" class="btn btn-wa">WhatsApp Inquiry ↗</a>
+          <a href="https://www.zomato.com/ranchi/restaurants?q=Baker%27s%20Fresh%20Lalpur" target="_blank" rel="noopener" class="btn btn-zomato">Zomato ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="outlets-grid" id="bakery-address">
+      <div class="outlet-card">
+        <div>
+          <span class="outlet-pill-tag">Outlet 1 • Lalpur</span>
+          <h3 style="font-family: 'Playfair Display', serif; font-size: 1.35rem; color: var(--cocoa); margin-bottom: 6px;">BAKER'S FRESH — Lalpur</h3>
+          <p style="font-size: 0.92rem; font-weight: 600; color: var(--text-main);">
+            Next to Central Bank, Opposite Amravati Complex, Lalpur, Ranchi, Jharkhand 834001
+          </p>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <a href="https://maps.google.com/?q=Baker%27s+Fresh+Lalpur+Ranchi+Jharkhand+834001" target="_blank" rel="noopener" class="btn btn-cocoa">Directions ↗</a>
+          <a href="https://wa.me/917004502102?text=Hi%20BAKER%27S%20FRESH%20(Outlet%201%20-%20Lalpur)%2C%20I%20have%20an%20inquiry." target="_blank" rel="noopener" class="btn btn-wa">WhatsApp Outlet 1</a>
+        </div>
+      </div>
+
+      <div class="outlet-card">
+        <div>
+          <span class="outlet-pill-tag">Outlet 2 • BIT Mesra</span>
+          <h3 style="font-family: 'Playfair Display', serif; font-size: 1.35rem; color: var(--cocoa); margin-bottom: 6px;">BAKER'S FRESH — BIT Mesra</h3>
+          <p style="font-size: 0.92rem; font-weight: 600; color: var(--text-main);">
+            BIT Mesra Campus / Mesra Market Road, Ranchi, Jharkhand 835215
+          </p>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <a href="https://maps.google.com/?q=Baker%27s+Fresh+BIT+Mesra+Ranchi" target="_blank" rel="noopener" class="btn btn-cocoa">Directions ↗</a>
+          <a href="https://wa.me/917004502102?text=Hi%20BAKER%27S%20FRESH%20(Outlet%202%20-%20BIT%20Mesra)%2C%20I%20have%20an%20inquiry." target="_blank" rel="noopener" class="btn btn-wa">WhatsApp Outlet 2</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>BAKER'S FRESH</strong> • Outlet 1: Lalpur, Ranchi (834001) • Outlet 2: BIT Mesra, Ranchi (835215)</p>
+    <p style="margin-top: 4px;">4.8 ★ (2,992 Reviews) • Custom Cakes &amp; Fresh Bread • WhatsApp &amp; Zomato • 070045 02102</p>
+  </footer>
+
+  <div class="mobile-bar">
+    <a href="tel:07004502102" class="m-btn-call">📞 Call</a>
+    <a href="https://wa.me/917004502102?text=Hi%20BAKER%27S%20FRESH%2C%20I%20have%20an%20inquiry." target="_blank" rel="noopener" class="m-btn-wa">💬 WhatsApp</a>
+    <a href="https://www.zomato.com/ranchi/restaurants?q=Baker%27s%20Fresh%20Lalpur" target="_blank" rel="noopener" class="m-btn-zomato">Zomato</a>
+    <button type="button" class="m-btn-cake" onclick="openModal()">🎂 Cake</button>
+  </div>
+
+  <!-- Custom Cake Modal -->
+  <div id="cakeModal" class="modal-backdrop" onclick="if(event.target.id==='cakeModal') closeModal()">
+    <div class="modal-card">
+      <button type="button" class="modal-close" onclick="closeModal()">✕</button>
+      <div class="section-eyebrow">Custom Cake &amp; Bakery Order</div>
+      <h3 style="font-family: 'Playfair Display', serif; font-size: 1.7rem; color: var(--cocoa); margin-bottom: 12px;">Send Cake Inquiry</h3>
+      <form onsubmit="submitCakeOrder(event)">
+        <div class="form-group">
+          <label for="custName">Your Name</label>
+          <input type="text" id="custName" required placeholder="Enter your name" />
+        </div>
+        <div class="form-group">
+          <label for="cakeFlavor">Cake / Item</label>
+          <select id="cakeFlavor">
+            <option>Chocolate Truffle / Dutch Chocolate Cake</option>
+            <option>Chocolate Caramel Cake</option>
+            <option>Chocolate Truffle Cake</option>
+            <option>Peach Rose Cream Cake</option>
+            <option>Chocolate Oreo Drip Cake</option>
+            <option>Lotus Biscoff Cake (0.5 lbs ₹320 / 1 lbs ₹600)</option>
+            <option>Rasmalai Cake (0.5 lbs ₹350 / 1 lbs ₹500)</option>
+            <option>Red Velvet Cake (0.5 lbs ₹320 / 1 lbs ₹500)</option>
+            <option>Sunflower Birthday Cake</option>
+            <option>Choco Vanilla Birthday Cake</option>
+            <option>Vintage Bow Cake</option>
+            <option>Blackcurrant Cake</option>
+            <option>Classic Vanilla Cake (0.5 lbs ₹230 / 1 lbs ₹320)</option>
+            <option>Chocolate Overload Drip Cake</option>
+            <option>Butterscotch Cake (0.5 lbs ₹250 / 1 lbs ₹400)</option>
+            <option>Truffle Cake</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="outletSelect">Select Outlet</label>
+          <select id="outletSelect" required>
+            <option value="Outlet 1 — Lalpur">Outlet 1 — Lalpur, Ranchi</option>
+            <option value="Outlet 2 — BIT Mesra">Outlet 2 — BIT Mesra, Ranchi</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="cakeWeight">Select Weight (Pound / Custom)</label>
+          <select id="cakeWeight" required>
+            <option value="0.5 lbs">0.5 lbs (Half Pound)</option>
+            <option value="1 lbs" selected>1 lbs (1 Pound)</option>
+            <option value="1.5 lbs">1.5 lbs (1.5 Pound)</option>
+            <option value="2 lbs">2 lbs (2 Pound)</option>
+            <option value="Custom Weight / Pieces">Custom Weight / Pieces</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="pickupDate">Date &amp; Time</label>
+          <input type="text" id="pickupDate" value="Today, 6:00 PM" required />
+        </div>
+        <button type="submit" class="btn btn-wa" style="width: 100%;">Send Direct WhatsApp Inquiry</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const MENU_ITEMS = [
+      // CAKES (Weight-wise MRP: 0.5 lbs, 1 lbs, 1.5 lbs, 2 lbs)
+      { cat: "Cakes", name: "Vanilla Cake", weights: { "0.5 lbs": "₹230", "1 lbs": "₹320", "1.5 lbs": "₹480", "2 lbs": "₹640" }, tag: "Classic Fresh Cream" },
+      { cat: "Cakes", name: "Pineapple Cake", weights: { "0.5 lbs": "₹250", "1 lbs": "₹400", "1.5 lbs": "₹600", "2 lbs": "₹800" }, tag: "Popular • Fruity" },
+      { cat: "Cakes", name: "Butterscotch Cake", weights: { "0.5 lbs": "₹250", "1 lbs": "₹400", "1.5 lbs": "₹600", "2 lbs": "₹800" }, tag: "Crunchy Caramel" },
+      { cat: "Cakes", name: "Black Forest Cake", weights: { "0.5 lbs": "₹250", "1 lbs": "₹370", "1.5 lbs": "₹555", "2 lbs": "₹740" }, tag: "All-Time Favorite" },
+      { cat: "Cakes", name: "White Forest Cake", weights: { "0.5 lbs": "₹250", "1 lbs": "₹380", "1.5 lbs": "₹570", "2 lbs": "₹760" }, tag: "White Chocolate Flakes" },
+      { cat: "Cakes", name: "Blueberry Cake", weights: { "0.5 lbs": "₹250", "1 lbs": "₹380", "1.5 lbs": "₹570", "2 lbs": "₹760" }, tag: "Berry Glaze" },
+      { cat: "Cakes", name: "Chocolate Cake", weights: { "0.5 lbs": "₹250", "1 lbs": "₹400", "1.5 lbs": "₹600", "2 lbs": "₹800" }, tag: "Rich Cocoa" },
+      { cat: "Cakes", name: "Dark Fantasy Cake", weights: { "0.5 lbs": "₹340", "1 lbs": "₹650", "1.5 lbs": "₹975", "2 lbs": "₹1,300" }, tag: "Signature Special" },
+      { cat: "Cakes", name: "Choco Moment Cake", weights: { "0.5 lbs": "₹380", "1 lbs": "₹500", "1.5 lbs": "₹750", "2 lbs": "₹1,000" }, tag: "Loaded Chocolate" },
+      { cat: "Cakes", name: "Choco Net Cake", weights: { "0.5 lbs": "₹380", "1 lbs": "₹500", "1.5 lbs": "₹750", "2 lbs": "₹1,000" }, tag: "Designer Garnish" },
+      { cat: "Cakes", name: "Butterfly Cake", weights: { "0.5 lbs": "₹300", "1 lbs": "₹450", "1.5 lbs": "₹675", "2 lbs": "₹900" }, tag: "Celebration Special" },
+      { cat: "Cakes", name: "Choco Cone Cake", weights: { "0.5 lbs": "₹350", "1 lbs": "₹420", "1.5 lbs": "₹630", "2 lbs": "₹840" }, tag: "Crunchy Cone Top" },
+      { cat: "Cakes", name: "Red Velvet Cake", weights: { "0.5 lbs": "₹320", "1 lbs": "₹500", "1.5 lbs": "₹750", "2 lbs": "₹1,000" }, tag: "Cream Cheese Frosting" },
+      { cat: "Cakes", name: "Strawberry Cake", weights: { "0.5 lbs": "₹300", "1 lbs": "₹380", "1.5 lbs": "₹570", "2 lbs": "₹760" }, tag: "Fresh Berry Flavor" },
+      { cat: "Cakes", name: "Mixed Fruit Cake", weights: { "0.5 lbs": "₹300", "1 lbs": "₹380", "1.5 lbs": "₹570", "2 lbs": "₹760" }, tag: "Loaded Fruit Bits" },
+      { cat: "Cakes", name: "Choco Mud Cake", weights: { "0.5 lbs": "₹350", "1 lbs": "₹400", "1.5 lbs": "₹600", "2 lbs": "₹800" }, tag: "Dense Fudgy Chocolate" },
+      { cat: "Cakes", name: "Rich Chocolate Cake", weights: { "0.5 lbs": "₹320", "1 lbs": "₹400", "1.5 lbs": "₹600", "2 lbs": "₹800" }, tag: "Velvety Ganache" },
+      { cat: "Cakes", name: "Creamy Chocolate Cake", weights: { "0.5 lbs": "₹320", "1 lbs": "₹400", "1.5 lbs": "₹600", "2 lbs": "₹800" }, tag: "Smooth Choco Cream" },
+      { cat: "Cakes", name: "Choco Ball Cake", weights: { "0.5 lbs": "₹320", "1 lbs": "₹420", "1.5 lbs": "₹630", "2 lbs": "₹840" }, tag: "Choco Truffle Balls" },
+      { cat: "Cakes", name: "Rasmalai Cake", weights: { "0.5 lbs": "₹350", "1 lbs": "₹500", "1.5 lbs": "₹750", "2 lbs": "₹1,000" }, tag: "Indian Fusion Bestseller" },
+      { cat: "Cakes", name: "Dark Forest Cake", weights: { "0.5 lbs": "₹300", "1 lbs": "₹380", "1.5 lbs": "₹570", "2 lbs": "₹760" }, tag: "Dark Cocoa & Cherries" },
+      { cat: "Cakes", name: "Milky Vanilla Cake", weights: { "0.5 lbs": "₹300", "1 lbs": "₹360", "1.5 lbs": "₹540", "2 lbs": "₹720" }, tag: "Rich Milk Cream" },
+      { cat: "Cakes", name: "Chocochips Cake", weights: { "0.5 lbs": "₹300", "1 lbs": "₹400", "1.5 lbs": "₹600", "2 lbs": "₹800" }, tag: "Crunchy Choco Chips" },
+      { cat: "Cakes", name: "Lotus Biscoff Cake", weights: { "0.5 lbs": "₹320", "1 lbs": "₹600", "1.5 lbs": "₹900", "2 lbs": "₹1,200" }, tag: "Premium Biscoff Spread" },
+      { cat: "Cakes", name: "Oreo Cake", weights: { "0.5 lbs": "₹300", "1 lbs": "₹450", "1.5 lbs": "₹675", "2 lbs": "₹900" }, tag: "Oreo Crunch & Drip" },
+      { cat: "Cakes", name: "Belgium Cake", weights: { "0.5 lbs": "₹350", "1 lbs": "₹550", "1.5 lbs": "₹825", "2 lbs": "₹1,100" }, tag: "Belgian Couverture" },
+      { cat: "Cakes", name: "Chocolaty Black Forest", weights: { "0.5 lbs": "₹320", "1 lbs": "₹420", "1.5 lbs": "₹630", "2 lbs": "₹840" }, tag: "Extra Chocolate Layer" },
+      { cat: "Cakes", name: "Choco Fudge Cake", weights: { "0.5 lbs": "₹300", "1 lbs": "₹400", "1.5 lbs": "₹600", "2 lbs": "₹800" }, tag: "Thick Fudge Frosting" },
+
+      // PASTRY (MRP per piece)
+      { cat: "Pastry", name: "Vanilla Pastry", price: "₹45", tag: "Fresh Slice" },
+      { cat: "Pastry", name: "Pineapple Pastry", price: "₹60", tag: "Fruity Cream" },
+      { cat: "Pastry", name: "Butterscotch Pastry", price: "₹60", tag: "Caramel Crunch" },
+      { cat: "Pastry", name: "Black Forest Pastry", price: "₹60", tag: "Classic Slice" },
+      { cat: "Pastry", name: "White Forest Pastry", price: "₹60", tag: "White Choco Slice" },
+      { cat: "Pastry", name: "Choco Mud Pastry", price: "₹70", tag: "Rich Fudge" },
+      { cat: "Pastry", name: "Choco Chips Pastry", price: "₹70", tag: "Loaded Chips" },
+      { cat: "Pastry", name: "Dark Fantasy Pastry", price: "₹75", tag: "Signature Slice" },
+      { cat: "Pastry", name: "Red Velvet Pastry", price: "₹80", tag: "Cream Cheese" },
+      { cat: "Pastry", name: "Rasmalai Pastry", price: "₹75", tag: "Saffron & Pistachio" },
+      { cat: "Pastry", name: "Chocolate Pastry", price: "₹60", tag: "Classic Cocoa" },
+      { cat: "Pastry", name: "Blueberry Pastry", price: "₹60", tag: "Berry Topping" },
+      { cat: "Pastry", name: "Dark Forest Pastry", price: "₹60", tag: "Dark Cocoa" },
+      { cat: "Pastry", name: "Choco Velvet Pastry", price: "₹70", tag: "Smooth Velvet" },
+      { cat: "Pastry", name: "Truffle Brownie", price: "₹80", tag: "Warm Chocolate Brownie" },
+      { cat: "Pastry", name: "Cake Pop", price: "₹20", tag: "Bite-Size Treat" },
+      { cat: "Pastry", name: "Choco Lava", price: "₹100", tag: "Molten Chocolate Center" },
+      { cat: "Pastry", name: "Donuts", price: "₹80", tag: "Glazed & Frosted" },
+      { cat: "Pastry", name: "Walnut Brownie", price: "₹110", tag: "Roasted Walnuts" },
+
+      // PREMIUM PASTRY & MOUSSES
+      { cat: "Premium Pastry", name: "Lotus Biscoff Whipped Cream Pastry", price: "Ask on WhatsApp", tag: "Premium Pastry" },
+      { cat: "Premium Pastry", name: "Lotus Biscoff Cheese Cream Pastry", price: "Ask on WhatsApp", tag: "Premium Cheesecake" },
+      { cat: "Premium Pastry", name: "Blueberry Cheese Cake Slice", price: "Ask on WhatsApp", tag: "Creamy Cheesecake" },
+      { cat: "Premium Pastry", name: "Mousse Chocolate", price: "Ask on WhatsApp", tag: "Whipped Choco Cup" },
+      { cat: "Premium Pastry", name: "Mousse Butterscotch", price: "Ask on WhatsApp", tag: "Caramel Mousse Cup" },
+      { cat: "Premium Pastry", name: "Mousse Strawberry", price: "Ask on WhatsApp", tag: "Berry Mousse Cup" },
+      { cat: "Premium Pastry", name: "Mousse Pineapple", price: "Ask on WhatsApp", tag: "Tropical Mousse Cup" },
+
+      // SNACKS (MRP per piece)
+      { cat: "Snacks", name: "Veg Patties", price: "₹35", tag: "Crispy Baked Puff" },
+      { cat: "Snacks", name: "Paneer Patties", price: "₹45", tag: "Spiced Paneer Filling" },
+      { cat: "Snacks", name: "Mushroom Patties", price: "₹45", tag: "Savory Mushroom Puff" },
+      { cat: "Snacks", name: "Paneer Tikka Patty", price: "₹50", tag: "Tandoori Paneer" },
+      { cat: "Snacks", name: "Hot Dog", price: "₹70", tag: "Stuffed Bakery Roll" },
+      { cat: "Snacks", name: "Paneer Parcel", price: "₹50", tag: "Stuffed Parcel" },
+      { cat: "Snacks", name: "Mushroom Bun", price: "₹50", tag: "Soft Savory Bun" },
+      { cat: "Snacks", name: "Sandwich", price: "₹65", tag: "Fresh Bakery Sandwich" },
+      { cat: "Snacks", name: "Coconut Patties", price: "₹30", tag: "Sweet Coconut Puff" },
+      { cat: "Snacks", name: "Mini Pizza", price: "₹49", tag: "Cheesy Baked Pizza" },
+      { cat: "Snacks", name: "Roll Vanilla", price: "₹20", tag: "Cream Roll" },
+      { cat: "Snacks", name: "Roll Chocolate", price: "₹25", tag: "Chocolate Cream Roll" }
+    ];
+
+    let selectedCat = "All";
+
+    function renderPills() {
+      const cats = ["All", ...new Set(MENU_ITEMS.map(i => i.cat))];
+      document.getElementById("categoryPills").innerHTML = cats.map(c =>
+        `<button type="button" class="pill-btn ${c === selectedCat ? "active" : ""}" onclick="setCat('${c.replace(/'/g, "\'")}')">${c}</button>`
+      ).join("");
+    }
+
+    function setCat(c) {
+      selectedCat = c;
+      renderPills();
+      renderMenu();
+    }
+
+    function renderMenu() {
+      const q = document.getElementById("searchBox").value.trim().toLowerCase();
+      const filtered = MENU_ITEMS.filter(item => {
+        const catOk = selectedCat === "All" || item.cat === selectedCat;
+        const qOk = !q || item.name.toLowerCase().includes(q) || item.cat.toLowerCase().includes(q) || item.tag.toLowerCase().includes(q);
+        return catOk && qOk;
+      });
+
+      document.getElementById("itemCountLabel").textContent = `${filtered.length} items`;
+      document.getElementById("compactMenuGrid").innerHTML = filtered.length
+        ? filtered.map(item => {
+            const weightHtml = item.weights
+              ? `<div class="weight-pills">${Object.entries(item.weights).map(([w, p]) => `<span class="w-pill">${w}: <strong>${p}</strong></span>`).join("")}</div>`
+              : "";
+            const topPrice = item.weights ? `From ${item.weights["0.5 lbs"]}` : item.price;
+            const waText = encodeURIComponent(`Hi BAKER'S FRESH, I want to inquire about ${item.name}.`);
+            return `
+              <div class="compact-item">
+                <div>
+                  <div class="compact-top">
+                    <div>
+                      <div class="item-header-line">
+                        <span class="veg-icon" title="Vegetarian"></span>
+                        <span class="compact-name">${item.name}</span>
+                      </div>
+                      <span class="compact-tag">${item.cat} • ${item.tag}</span>
+                    </div>
+                    <div class="compact-price">${topPrice}</div>
+                  </div>
+                  ${weightHtml}
+                </div>
+                <a href="https://wa.me/917004502102?text=${waText}" target="_blank" rel="noopener" class="item-wa-link">WhatsApp Inquiry ↗</a>
+              </div>
+            `;
+          }).join("")
+        : `<div style="grid-column: 1 / -1; text-align: center; padding: 20px; color: var(--text-muted);">No matching bakery items found.</div>`;
+    }
+
+    function openModal() { document.getElementById("cakeModal").classList.add("open"); }
+    function closeModal() { document.getElementById("cakeModal").classList.remove("open"); }
+
+    function submitCakeOrder(e) {
+      e.preventDefault();
+      const name = document.getElementById("custName").value.trim();
+      const outlet = document.getElementById("outletSelect").value;
+      const flavor = document.getElementById("cakeFlavor").value;
+      const weight = document.getElementById("cakeWeight").value;
+      const dt = document.getElementById("pickupDate").value.trim();
+      const text = encodeURIComponent(`Hi BAKER'S FRESH (${outlet}), I want to inquire about ${flavor} (${weight}) for ${dt} (Name: ${name}).`);
+      window.open(`https://wa.me/917004502102?text=${text}`, "_blank", "noopener");
+      closeModal();
+    }
+
+    function copyName() {
+      const text = "Baker's Fresh Lalpur Ranchi";
+      if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+      alert(`Copied "${text}" for searching on Zomato!`);
+    }
+
+    // 20 Gallery Photos (cake-01.PNG to cake-20.PNG, cake-10 excluded) merged with matching menu rates
+    const CAKE_PHOTOS = [
+      { src: "cake-01.PNG", title: "Chocolate Truffle / Dutch Chocolate", weights: ["0.5 lbs", "1 lbs", "1.5 lbs", "2 lbs"], rate: "0.5 lbs ₹320 • 1 lbs ₹400 • 1.5 lbs ₹600 • 2 lbs ₹800", badge: "Bestseller" },
+      { src: "cake-02.PNG", title: "Chocolate Caramel Cake", weights: ["0.5 lbs", "1 lbs", "1.5 lbs", "2 lbs"], rate: "Weights: 0.5 • 1 • 1.5 • 2 lbs (Ask Rate)", badge: "Fresh Bake" },
+      { src: "cake-03.PNG", title: "Chocolate Truffle Cake", weights: ["0.5 lbs", "1 lbs", "1.5 lbs", "2 lbs"], rate: "0.5 lbs ₹320 • 1 lbs ₹400 • 1.5 lbs ₹600 • 2 lbs ₹800", badge: "Custom Order" },
+      { src: "cake-04.PNG", title: "Peach Rose Cream Cake", weights: ["0.5 lbs", "1 lbs", "1.5 lbs", "2 lbs"], rate: "Weights: 0.5 • 1 • 1.5 • 2 lbs (Ask Rate)", badge: "Designer" },
+      { src: "cake-05.PNG", title: "Chocolate Oreo Drip Cake", weights: ["0.5 lbs", "1 lbs", "1.5 lbs", "2 lbs"], rate: "0.5 lbs ₹300 • 1 lbs ₹450 • 1.5 lbs ₹675 • 2 lbs ₹900", badge: "Bestseller" },
+      { src: "cake-06.PNG", title: "Lotus Biscoff Cake", weights: ["0.5 lbs", "1 lbs", "1.5 lbs", "2 lbs"], rate: "0.5 lbs ₹320 • 1 lbs ₹600 • 1.5 lbs ₹900 • 2 lbs ₹1,200", badge: "Premium" },
+      { src: "cake-07.PNG", title: "Rasmalai Cake", weights: ["0.5 lbs", "1 lbs", "1.5 lbs", "2 lbs"], rate: "0.5 lbs ₹350 • 1 lbs ₹500 • 1.5 lbs ₹750 • 2 lbs ₹1,000", badge: "Bestseller" },
+      { src: "cake-08.PNG", title: "Red Velvet Cake", weights: ["0.5 lbs", "1 lbs", "1.5 lbs", "2 lbs"], rate: "0.5 lbs ₹320 • 1 lbs ₹500 • 1.5 lbs ₹750 • 2 lbs ₹1,000", badge: "Fresh Bake" },
+      { src: "cake-09.PNG", title: "Sunflower Birthday Cake", weights: ["0.5 lbs", "1 lbs", "1.5 lbs", "2 lbs"], rate: "Weights: 0.5 • 1 • 1.5 • 2 lbs (Ask Rate)", badge: "Custom Order" },
+      { src: "cake-11.PNG", title: "Choco Vanilla Birthday Cake", weights: ["0.5 lbs", "1 lbs", "1.5 lbs", "2 lbs"], rate: "Weights: 0.5 • 1 • 1.5 • 2 lbs (Ask Rate)", badge: "Bestseller" },
+      { src: "cake-12.PNG", title: "Vintage Bow Cake", weights: ["0.5 lbs", "1 lbs", "1.5 lbs", "2 lbs"], rate: "Weights: 0.5 • 1 • 1.5 • 2 lbs (Ask Rate)", badge: "Trending" },
+      { src: "cake-13.PNG", title: "Blackcurrant Cake", weights: ["0.5 lbs", "1 lbs", "1.5 lbs", "2 lbs"], rate: "0.5 lbs ₹250 • 1 lbs ₹380 • 1.5 lbs ₹570 • 2 lbs ₹760", badge: "Fresh Bake" },
+      { src: "cake-14.PNG", title: "Classic Vanilla Cake", weights: ["0.5 lbs", "1 lbs", "1.5 lbs", "2 lbs"], rate: "0.5 lbs ₹230 • 1 lbs ₹320 • 1.5 lbs ₹480 • 2 lbs ₹640", badge: "Bestseller" },
+      { src: "cake-15.PNG", title: "Chocolate Truffle Cake", weights: ["0.5 lbs", "1 lbs", "1.5 lbs", "2 lbs"], rate: "0.5 lbs ₹320 • 1 lbs ₹400 • 1.5 lbs ₹600 • 2 lbs ₹800", badge: "Fresh Bake" },
+      { src: "cake-16.PNG", title: "Vanilla Cake", weights: ["0.5 lbs", "1 lbs", "1.5 lbs", "2 lbs"], rate: "0.5 lbs ₹230 • 1 lbs ₹320 • 1.5 lbs ₹480 • 2 lbs ₹640", badge: "Classic" },
+      { src: "cake-17.PNG", title: "Chocolate Overload Drip Cake", weights: ["0.5 lbs", "1 lbs", "1.5 lbs", "2 lbs"], rate: "0.5 lbs ₹380 • 1 lbs ₹500 • 1.5 lbs ₹750 • 2 lbs ₹1,000", badge: "Bestseller" },
+      { src: "cake-18.PNG", title: "Choco Vanilla Cake", weights: ["0.5 lbs", "1 lbs", "1.5 lbs", "2 lbs"], rate: "Weights: 0.5 • 1 • 1.5 • 2 lbs (Ask Rate)", badge: "Fresh Bake" },
+      { src: "cake-19.PNG", title: "Butterscotch Cake", weights: ["0.5 lbs", "1 lbs", "1.5 lbs", "2 lbs"], rate: "0.5 lbs ₹250 • 1 lbs ₹400 • 1.5 lbs ₹600 • 2 lbs ₹800", badge: "Bestseller" },
+      { src: "cake-20.PNG", title: "Truffle Cake", weights: ["0.5 lbs", "1 lbs", "1.5 lbs", "2 lbs"], rate: "0.5 lbs ₹320 • 1 lbs ₹400 • 1.5 lbs ₹600 • 2 lbs ₹800", badge: "Rich Cocoa" }
+    ];
+
+    let showAllCakes = false;
+
+    function cakePlaceholder(label) {
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">` +
+        `<rect width="300" height="300" fill="#FCECE8"/>` +
+        `<text x="150" y="130" font-size="44" text-anchor="middle">🎂</text>` +
+        `<text x="150" y="176" font-family="sans-serif" font-size="14" font-weight="bold" fill="#3D1E1B" text-anchor="middle">${label}</text>` +
+        `<text x="150" y="200" font-family="sans-serif" font-size="11" fill="#6E5652" text-anchor="middle">Upload PNG to root</text>` +
+        `</svg>`
+      );
+    }
+
+    function selectGalleryWeight(idx, w) {
+      const card = document.getElementById("gallery-card-" + idx);
+      if (!card) return;
+      card.querySelectorAll(".g-w-btn").forEach(btn => {
+        btn.classList.toggle("active-w", btn.dataset.w === w);
+      });
+      card.dataset.selectedWeight = w;
+      const waLink = card.querySelector(".g-wa-link");
+      const title = CAKE_PHOTOS[idx].title;
+      if (waLink) {
+        waLink.href = "https://wa.me/917004502102?text=" + encodeURIComponent(`Hi BAKER'S FRESH, I want to inquire about ${title} (${w}).`);
+      }
+    }
+
+    function openGalleryModal(idx) {
+      const card = document.getElementById("gallery-card-" + idx);
+      const selectedW = (card && card.dataset.selectedWeight) ? card.dataset.selectedWeight : "1 lbs";
+      const wSel = document.getElementById("cakeWeight");
+      if (wSel) wSel.value = selectedW;
+      openModalWithItem(CAKE_PHOTOS[idx].title);
+    }
+
+    function renderCakesGallery() {
+      const grid = document.getElementById("cakesGrid");
+      if (!grid) return;
+      const items = showAllCakes ? CAKE_PHOTOS : CAKE_PHOTOS.slice(0, 8);
+      grid.innerHTML = items.map((c, idx) => {
+        const wButtons = c.weights.map(w =>
+          `<button type="button" data-w="${w}" class="w-pill g-w-btn ${w === "1 lbs" ? "active-w" : ""}" style="cursor:pointer;" onclick="selectGalleryWeight(${idx}, '${w}')">${w}</button>`
+        ).join("");
+        return `
+        <div class="cake-card" id="gallery-card-${idx}" data-selected-weight="1 lbs">
+          <div class="cake-img-box">
+            <span class="cake-badge">${c.badge}</span>
+            <img src="${c.src}" alt="${c.title}" onerror="this.onerror=null;this.src=cakePlaceholder('${c.title.replace(/'/g, "")}');" />
+          </div>
+          <div class="cake-body">
+            <div>
+              <div class="cake-title">${c.title}</div>
+              <div class="cake-rate-line">${c.rate}</div>
+              <div class="weight-pills" style="margin-top: 6px;">${wButtons}</div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 5px;">
+              <button type="button" class="cake-order-btn" onclick="openGalleryModal(${idx})">Order This Cake</button>
+              <a href="https://wa.me/917004502102?text=${encodeURIComponent("Hi BAKER'S FRESH, I want to inquire about " + c.title + " (1 lbs).")}" target="_blank" rel="noopener" class="cake-order-btn g-wa-link" style="text-align: center; text-decoration: none; background: #ECFDF5; color: #15803D; border-color: rgba(21, 128, 61, 0.25);">WhatsApp Inquiry</a>
+            </div>
+          </div>
+        </div>
+      `;
+      }).join("");
+
+      const btn = document.getElementById("toggleCakesBtn");
+      if (btn) btn.textContent = showAllCakes ? "Show Fewer Cakes ↑" : "Show All 20 Cakes ↓";
+    }
+
+    function toggleAllCakes() {
+      showAllCakes = !showAllCakes;
+      renderCakesGallery();
+    }
+
+    function openModalWithItem(cakeLabel) {
+      const sel = document.getElementById("cakeFlavor");
+      if (sel) {
+        let exists = Array.from(sel.options).some(o => o.value === cakeLabel);
+        if (!exists) {
+          const opt = document.createElement("option");
+          opt.value = cakeLabel;
+          opt.textContent = cakeLabel;
+          sel.prepend(opt);
+        }
+        sel.value = cakeLabel;
+      }
+      openModal();
+    }
+
+    renderCakesGallery();
+    renderPills();
+    renderMenu();
+  </script>
+</body>
+</html>
